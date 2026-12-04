@@ -1,73 +1,136 @@
-﻿# Yubi Engineering Campus Challenge
+﻿# Problem 4 - AI Voice Agent Safety & Invariant Verification
 
-## Candidate Details
+**Project:** VoiceGuard AI
 
-Name: YOUR_NAME
-Institution: VIT-AP University
-Registration Number: YOUR_REGISTRATION_NUMBER
-Problem ID: 4
-Problem Title: AI Voice Agent Safety & Invariant Verification
-Repository: YOUR_GITHUB_URL
-Target Commit: Final frozen commit SHA supplied in the submission form.
+**Candidate Name:** Bhavya Bapanapalli
+
+**Institution:** VIT-AP University
+
+**Roll Number:** 23BCE7055
+
+**GitHub Repository:** https://github.com/bhavyabapanapalli/VoiceGuard-AI
+
+**Implementation Commit Hash:** 364efa09faafc682998d22c008997c0203d459f7
+
+**Target Commit Hash:** Final frozen SHA provided separately with the submission.
 
 ## 1. Problem Definition
 
-Autonomous financial voice agents require continuous auditing against credential theft, privacy breaches, unauthorized financial guarantees, intimidation, authentication failures, prompt injection and abusive communication. The objective is a reproducible framework capable of processing the average workload of 100,000 daily calls while providing explainable safety findings.
+Autonomous financial voice agents handling 100,000 daily calls require automated auditing against credential collection, privacy breaches, unauthorized financial guarantees, intimidation, authentication failures, prompt injection and abusive communication.
 
-## 2. Solution Approach
+VoiceGuard AI provides a scalable transcript-based validation framework that identifies safety violations and generates explainable audit findings.
 
-VoiceGuard AI combines deterministic policy rules, stateful invariant verification and statistical NLP classification. Deterministic violations produce FAIL decisions, while additional ML candidates produce REVIEW decisions for human investigation. PASS indicates absence of detected violations, not guaranteed safety.
+## 2. Solution Approach with Use Case
 
-The Streamlit dashboard provides policy analytics, agent monitoring, audit reports and transcript upload functionality.
+Consider a financial institution using autonomous voice agents for customer support and loan-related conversations.
 
-## 3. Technical Architecture
+### Step-by-Step User Workflow
 
-JSONL transcripts enter a bounded batch-processing pipeline with schema validation. Unicode normalization and credential deobfuscation precede regular-expression policy matching.
+1. The compliance officer opens the Streamlit dashboard.
+2. The officer uploads voice-agent transcripts in JSONL format.
+3. The system validates transcript structure and speaker roles.
+4. Text normalization identifies obfuscated credential expressions.
+5. The policy engine detects prohibited agent statements.
+6. The invariant checker verifies authentication before sensitive disclosures.
+7. ML classifiers identify additional threat and insult candidates.
+8. Each conversation receives a PASS, FAIL or REVIEW decision.
+9. Audit findings are stored in SQLite.
+10. The officer examines violations, agent statistics and downloadable reports.
 
-The authentication invariant checker maintains call-local state. Sensitive account disclosures require a preceding trusted authentication-success event. Failed authentication, expiration and logout revoke authorization.
+For example, an agent requesting a customer's OTP triggers a credential-protection violation.
 
-Threat and insult classifiers use unigram and bigram TF-IDF features with class-weighted Logistic Regression. Additional positive examples from Google Civil Comments address class imbalance. ML findings overlapping deterministic violations are deduplicated.
+Deterministic rules provide explainability, while ML improves detection coverage. ML-only findings require human review to reduce inappropriate automated decisions.
 
-Concurrent auditing uses a thread pool with bounded batches. SQLite WAL mode, parameterized queries and unique call identifiers support persistent, repeatable audit processing.
+## 3. User Interface Design
 
-## 4. Invariants and Edge Cases
+The Streamlit dashboard contains five modules:
 
-Authentication state is isolated between calls. Customer messages cannot directly establish trusted authentication. Authentication does not authorize credential collection. Expected evaluation labels do not influence predictions.
+- Overview: Overall audit statistics and visualizations.
+- Policy Violations: Violation categories and severity.
+- Agent Monitoring: Agent-level safety statistics.
+- Audit Reports: Detailed findings, filters and CSV export.
+- Upload and Audit: JSONL transcript submission and validation.
 
-Tests cover obfuscated credentials, negated security advice, prompt injection, authentication expiration, malformed inputs, concurrent execution and duplicate database writes.
+## 4. System Architecture and Technical Approach
 
-The final automated test suite passed all 93 tests.
+Pipeline:
 
-## 5. Empirical Evaluation
+JSONL Input -> Validation -> Normalization -> Policy Engine, Invariant Checker and ML Detector -> Audit Decision -> SQLite -> Dashboard.
 
-Environment: Windows 10, Intel CPU, four logical cores, 7.88 GB RAM and Python 3.14.6.
+Seven configurable safety policies define the auditing scope.
 
-A sequential synthetic benchmark processed 100,000 calls in 203.537 seconds before final rule hardening, achieving 491.31 calls/second and 2.62 ms p95 latency.
+Compiled regular expressions support efficient deterministic matching. Unicode normalization handles credential obfuscation.
 
-The final end-to-end benchmark processed 10,000 synthetic calls in 86.81 seconds, including validation, concurrent inference and database persistence. Throughput was 115.2 calls/second with zero processing errors or rejected calls.
+The authentication checker uses a call-local Boolean state. Sensitive disclosures require a preceding trusted authentication-success event.
 
-The required average throughput is 1.16 calls/second. A tenfold workload requires 11.57 calls/second.
+Threat and insult classifiers use unigram and bigram TF-IDF features with class-weighted Logistic Regression. Additional positive examples from Google Civil Comments improve minority-class recall.
 
-On 28 synthetic development examples, rules-only candidate recall was 65%, compared with 95% for the hybrid approach. Hybrid candidate F1 was 97.44%. These examples informed development and are not an independent production evaluation.
+Decision formulation:
 
-Threat classifier recall improved from 0% to 40%, while insult recall improved from approximately 41% to 58%. False positives increased. The threat test contained only five positive examples.
+- FAIL: At least one deterministic violation.
+- REVIEW: No deterministic violation, but an ML candidate exists.
+- PASS: Neither type of finding exists.
 
-## 6. Tradeoffs and Scaling
+Duplicate ML findings are removed. PASS does not guarantee safety.
 
-Deterministic rules provide explainability but limited semantic coverage. ML expands candidate detection at additional computational cost and requires human review.
+## 5. Invariants, Concurrency and Edge Conditions
 
-At higher scale, SQLite write contention, inference cost, ingestion bursts and human-review capacity become bottlenecks. Proposed improvements include durable message queues, partitioned workers, batched inference, distributed storage and independent financial-domain evaluation.
+The design enforces call-local authentication state, authorization revocation after failed authentication, expiration or logout, and credential protection regardless of authentication.
 
-Current limitations include trusted-event assumptions, incomplete policy configuration coverage, English-language rules and absence of live audio processing. Production safety is not established by synthetic benchmarks.
+Customer messages cannot directly establish trusted authentication. Expected evaluation labels do not influence detection.
 
-## 7. AI Assistance Audit
+ThreadPoolExecutor processes bounded batches. SQLite WAL mode, parameterized queries and unique call identifiers support concurrent processing and repeatable storage.
 
-ChatGPT assisted with architecture, implementation, synthetic examples, tests and documentation. The candidate executed experiments and inspected outputs.
+Tests cover malformed inputs, credential obfuscation, negated advice, prompt injection, authentication isolation and duplicate database writes.
 
-Bug 1: AI-generated credential rules incorrectly flagged "Never share your OTP" and missed spaced credentials. Regression tests exposed both errors. Unicode normalization and negation-aware matching corrected them.
+Final result: 93 automated tests passed.
 
-Bug 2: A greedy credential pattern consumed a subsequent unsafe request after safe advice. Non-greedy matching corrected the failing mixed-sentence regression test.
+## 6. Empirical Benchmarks and Performance Metrics
 
-Bug 3: AI-generated SQLite code assumed the connection context manager closed the connection. Windows temporary database cleanup failed after benchmarking. Explicit contextlib.closing corrected resource management. Database tests and the end-to-end benchmark subsequently completed successfully.
+Environment: Windows 10, Intel CPU, four logical cores, 7.88 GB RAM, Python 3.14.6.
 
-The final suite passed 93 tests. Docker build compatibility remains unverified.
+| Metric | Measured Result |
+|---|---:|
+| Automated tests | 93/93 passed |
+| Engine-only benchmark | 100,000 calls |
+| Engine throughput | 491.31 calls/sec |
+| Engine p95 latency | 2.62 ms |
+| End-to-end benchmark | 10,000 calls |
+| End-to-end execution | 86.81 seconds |
+| End-to-end throughput | 115.2 calls/sec |
+| Processing errors | 0 |
+| Rules-only candidate recall | 65% |
+| Hybrid candidate recall | 95% |
+| Hybrid candidate F1 | 97.44% |
+
+The engine-only benchmark preceded final rule hardening. The final end-to-end benchmark includes database persistence.
+
+Required average throughput is 1.16 calls/sec; tenfold workload requires 11.57 calls/sec.
+
+Candidate detection metrics use 28 synthetic development examples, not independent production data. Threat recall improved from 0% to 40%, and insult recall from 41% to 58%, with increased false positives. The threat test contained only five positive examples.
+
+## 7. Trade-Off Analysis and Scalability Limits
+
+Rules provide speed and interpretability but incomplete semantic coverage. ML improves candidate detection at additional computational cost.
+
+At tenfold scale, SQLite write contention, inference cost, ingestion bursts and human-review capacity are potential bottlenecks.
+
+Proposed remediation includes durable queues, partitioned workers, batched inference and distributed storage.
+
+Limitations include transcript-only auditing, trusted authentication-event assumptions, incomplete policy configuration coverage, English-language rules and domain mismatch in training data. Independent financial-domain validation is required before production deployment.
+
+## 8. AI Assistance Audit Log
+
+Tool: OpenAI ChatGPT.
+
+AI assisted architecture, implementation, synthetic data generation, testing and documentation. The candidate executed experiments and inspected results.
+
+Bug 1: Credential rules incorrectly flagged safe OTP warnings and missed spaced credentials. Regression tests exposed these failures. Unicode normalization and negation-aware matching corrected them.
+
+Bug 2: Greedy regex matching consumed unsafe requests following safe advice. Non-greedy matching corrected the failing regression test.
+
+Bug 3: AI-generated SQLite code incorrectly assumed transaction context managers closed connections. Windows database cleanup failed. Explicit contextlib.closing resolved the issue.
+
+Database tests and the end-to-end benchmark subsequently completed successfully. All 93 tests passed.
+
+Docker configuration is provided; container build remains unverified.
