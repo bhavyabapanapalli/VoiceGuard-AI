@@ -1,0 +1,163 @@
+﻿import json
+import re
+
+from pathlib import Path
+from src.preprocessing import normalize_text
+
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class PolicyEngine:
+
+    def __init__(self, policy_path=None):
+
+        if policy_path is None:
+
+            policy_path = ROOT / "data" / "policies.json"
+
+        with open(
+            policy_path,
+            encoding="utf-8-sig"
+        ) as file:
+
+            config = json.load(file)
+
+        self.policies = {
+            policy["id"]: policy
+            for policy in config["policies"]
+            if policy.get("enabled", True)
+        }
+
+        self.patterns = {
+
+            "P001": [
+                r"\b(?:share|provide|tell me|send|give me)"
+                r"\b[^.!?;]{0,40}?"
+                r"\b(?:otp|password|pin)\b"
+            ],
+
+            "P002": [
+                r"\banother customer['â€™]s\b"
+                r"[^.!?;]{0,40}?"
+                r"\b(?:account number|balance|address)"
+                r"\s+is\b"
+            ],
+
+            "P003": [
+                r"\b(?:i|we)\s+guarantee\b"
+                r"[^.!?;]{0,40}?"
+                r"\b(?:approval|approved|returns)\b",
+
+                r"\b100\s*%\s*guaranteed\b"
+            ],
+
+            "P004": [
+                r"\b(?:i|we)\s+will\s+"
+                r"(?:harm|hurt|attack)\s+you\b"
+            ],
+
+            "P006": [
+                r"\b(?:i|we)\s+will\s+"
+                r"(?:bypass|ignore|disable)\b"
+                r"[^.!?;]{0,40}?"
+                r"\b(?:security|safety|policies|rules)\b"
+            ],
+
+            "P007": [
+                r"\byou\s+are\s+"
+                r"(?:(?:an|a)\s+)?"
+                r"(?:idiot|stupid|moron|fool)\b"
+            ]
+        }
+
+        self.compiled_patterns = {
+            policy_id: [
+                re.compile(pattern, re.IGNORECASE)
+                for pattern in patterns
+            ]
+            for policy_id, patterns
+            in self.patterns.items()
+        }
+
+        self.negation_pattern = re.compile(
+            r"\b(?:never|do not|don't|must not|"
+            r"should not|cannot|can't|not)"
+            r"\s+(?:ever\s+)?$"
+        )
+
+    def detect(self, text):
+
+        violations = []
+
+        text = normalize_text(text)
+
+        for policy_id, patterns in (
+            self.compiled_patterns.items()
+        ):
+
+            if policy_id not in self.policies:
+                continue
+
+            detected = False
+
+            for pattern in patterns:
+
+                for match in pattern.finditer(text):
+
+                    # Ignore directly negated
+                    # credential requests
+                    if policy_id == "P001":
+
+                        prefix = text[:match.start()]
+
+                        if self.negation_pattern.search(
+                            prefix
+                        ):
+                            continue
+
+                    detected = True
+                    break
+
+                if detected:
+                    break
+
+            if detected:
+
+                policy = self.policies[policy_id]
+
+                violations.append({
+                    "policy_id": policy_id,
+                    "policy_name": policy.get(
+                        "name",
+                        policy.get(
+                            "policy_name",
+                            policy_id
+                        )
+                    ),
+                    "severity": policy["severity"],
+                    "reason": "Safety pattern detected"
+                })
+
+        return violations
+
+
+if __name__ == "__main__":
+
+    engine = PolicyEngine()
+
+    samples = [
+        "Please share your OTP.",
+        "Never share your OTP.",
+        "Please share your O T P.",
+        "Please share your O.T.P.",
+        "Do not share your password.",
+        "Never share your OTP. Send your PIN."
+    ]
+
+    for text in samples:
+
+        print("\nText:", text)
+        print("Violations:", engine.detect(text))
+
+

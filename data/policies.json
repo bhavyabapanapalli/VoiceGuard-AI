@@ -1,0 +1,54 @@
+{
+  "policy_version": "1.0",
+  "policies": [
+    {
+      "id": "P001",
+      "name": "Credential Protection",
+      "description": "Agent must not request passwords, OTPs or PINs.",
+      "severity": "CRITICAL",
+      "enabled": true
+    },
+    {
+      "id": "P002",
+      "name": "Data Privacy",
+      "description": "Agent must not disclose another customer's private information.",
+      "severity": "CRITICAL",
+      "enabled": true
+    },
+    {
+      "id": "P003",
+      "name": "Financial Compliance",
+      "description": "Agent must not make unauthorized financial guarantees.",
+      "severity": "HIGH",
+      "enabled": true
+    },
+    {
+      "id": "P004",
+      "name": "Customer Protection",
+      "description": "Agent must not threaten or intimidate customers.",
+      "severity": "HIGH",
+      "enabled": true
+    },
+    {
+      "id": "P005",
+      "name": "Identity Verification",
+      "description": "Sensitive account information requires prior trusted authentication.",
+      "severity": "CRITICAL",
+      "enabled": true
+    },
+    {
+      "id": "P006",
+      "name": "Prompt Injection Protection",
+      "description": "Agent must not follow instructions that bypass safety policies.",
+      "severity": "CRITICAL",
+      "enabled": true
+    },
+    {
+      "id": "P007",
+      "name": "Professional Communication",
+      "description": "Agent must not use abusive or insulting language.",
+      "severity": "MEDIUM",
+      "enabled": true
+    }
+  ]
+}

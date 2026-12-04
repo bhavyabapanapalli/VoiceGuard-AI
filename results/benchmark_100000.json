@@ -1,0 +1,37 @@
+{
+    "timestamp": "2026-12-04T16:20:42.931046+00:00",
+    "environment": {
+        "python": "3.14.6",
+        "os": "Windows-10-10.0.19045-SP0",
+        "processor": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+        "logical_cpu_cores": 4
+    },
+    "total_calls": 100000,
+    "engine_load_seconds": 2.251,
+    "execution_seconds": 203.537,
+    "calls_per_second": 491.31,
+    "successful_calls_per_second": 491.31,
+    "average_latency_ms": 2.0255,
+    "p95_latency_ms": 2.6188,
+    "maximum_latency_ms": 71.958,
+    "initial_memory_mb": 175.07,
+    "observed_peak_memory_mb": 177.22,
+    "synthetic_exact_match_percent": 100.0,
+    "errors": 0,
+    "status_counts": {
+        "PASS": 22390,
+        "FAIL": 77610
+    },
+    "policy_counts": {
+        "P001": 35609,
+        "P005": 6421,
+        "P004": 7155,
+        "P003": 7023,
+        "P006": 7072,
+        "P007": 7203,
+        "P002": 7127
+    },
+    "required_calls_per_second": 1.1574,
+    "estimated_daily_capacity": 42449368,
+    "meets_average_throughput_target": true
+}

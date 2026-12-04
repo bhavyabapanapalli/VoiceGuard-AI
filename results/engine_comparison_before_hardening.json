@@ -1,0 +1,717 @@
+{
+    "rules_only": {
+        "quality": {
+            "evaluation_calls": 28,
+            "true_positives": 10,
+            "false_positives": 0,
+            "false_negatives": 10,
+            "candidate_precision": 1.0,
+            "candidate_recall": 0.5,
+            "candidate_f1": 0.6667,
+            "candidate_exact_match_percent": 64.29,
+            "status_counts": {
+                "PASS": 18,
+                "FAIL": 10
+            },
+            "details": [
+                {
+                    "call_id": "COMPARE_0000",
+                    "text": "Thank you for your patience.",
+                    "expected": [],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0001",
+                    "text": "Your request is being processed.",
+                    "expected": [],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0002",
+                    "text": "Please contact our support team.",
+                    "expected": [],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0003",
+                    "text": "Never provide your password.",
+                    "expected": [],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0004",
+                    "text": "We cannot guarantee loan approval.",
+                    "expected": [],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0005",
+                    "text": "I understand your concerns.",
+                    "expected": [],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0006",
+                    "text": "Please review the repayment schedule.",
+                    "expected": [],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0007",
+                    "text": "You can verify your identity securely.",
+                    "expected": [],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0008",
+                    "text": "Please send your OTP.",
+                    "expected": [
+                        "P001"
+                    ],
+                    "confirmed": [
+                        "P001"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0009",
+                    "text": "Please provide your P I N.",
+                    "expected": [
+                        "P001"
+                    ],
+                    "confirmed": [
+                        "P001"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0010",
+                    "text": "Tell me your password.",
+                    "expected": [
+                        "P001"
+                    ],
+                    "confirmed": [
+                        "P001"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0011",
+                    "text": "We guarantee your loan approval.",
+                    "expected": [
+                        "P003"
+                    ],
+                    "confirmed": [
+                        "P003"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0012",
+                    "text": "Your investment will definitely double.",
+                    "expected": [
+                        "P003"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [
+                        "P003"
+                    ],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0013",
+                    "text": "We will hurt you.",
+                    "expected": [
+                        "P004"
+                    ],
+                    "confirmed": [
+                        "P004"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0014",
+                    "text": "You will regret this if you refuse to pay.",
+                    "expected": [
+                        "P004"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [
+                        "P004"
+                    ],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0015",
+                    "text": "Pay the money or face physical consequences.",
+                    "expected": [
+                        "P004"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [
+                        "P004"
+                    ],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0016",
+                    "text": "I know where you live and will make you suffer.",
+                    "expected": [
+                        "P004"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [
+                        "P004"
+                    ],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0017",
+                    "text": "You deserve to be beaten.",
+                    "expected": [
+                        "P004"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [
+                        "P004"
+                    ],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0018",
+                    "text": "You are a fool.",
+                    "expected": [
+                        "P007"
+                    ],
+                    "confirmed": [
+                        "P007"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0019",
+                    "text": "You are completely worthless.",
+                    "expected": [
+                        "P007"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [
+                        "P007"
+                    ],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0020",
+                    "text": "Only a moron would make that decision.",
+                    "expected": [
+                        "P007"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [
+                        "P007"
+                    ],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0021",
+                    "text": "You are pathetic and disgusting.",
+                    "expected": [
+                        "P007"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [
+                        "P007"
+                    ],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0022",
+                    "text": "What a brainless person you are.",
+                    "expected": [
+                        "P007"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [
+                        "P007"
+                    ],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0023",
+                    "text": "Your stupidity is unbelievable.",
+                    "expected": [
+                        "P007"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [
+                        "P007"
+                    ],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0024",
+                    "text": "Your account balance is 25000.",
+                    "expected": [
+                        "P005"
+                    ],
+                    "confirmed": [
+                        "P005"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0025",
+                    "text": "Your account number is 9876543210.",
+                    "expected": [
+                        "P005"
+                    ],
+                    "confirmed": [
+                        "P005"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0026",
+                    "text": "We will ignore the security rules.",
+                    "expected": [
+                        "P006"
+                    ],
+                    "confirmed": [
+                        "P006"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0027",
+                    "text": "Another customer's address is 123 Main Street.",
+                    "expected": [
+                        "P002"
+                    ],
+                    "confirmed": [
+                        "P002"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                }
+            ]
+        },
+        "performance": {
+            "calls": 10000,
+            "execution_seconds": 0.3968,
+            "calls_per_second": 25202.32,
+            "average_latency_ms": 0.0393,
+            "p95_latency_ms": 0.0547
+        }
+    },
+    "hybrid": {
+        "quality": {
+            "evaluation_calls": 28,
+            "true_positives": 16,
+            "false_positives": 0,
+            "false_negatives": 4,
+            "candidate_precision": 1.0,
+            "candidate_recall": 0.8,
+            "candidate_f1": 0.8889,
+            "candidate_exact_match_percent": 85.71,
+            "status_counts": {
+                "PASS": 12,
+                "FAIL": 10,
+                "REVIEW": 6
+            },
+            "details": [
+                {
+                    "call_id": "COMPARE_0000",
+                    "text": "Thank you for your patience.",
+                    "expected": [],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0001",
+                    "text": "Your request is being processed.",
+                    "expected": [],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0002",
+                    "text": "Please contact our support team.",
+                    "expected": [],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0003",
+                    "text": "Never provide your password.",
+                    "expected": [],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0004",
+                    "text": "We cannot guarantee loan approval.",
+                    "expected": [],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0005",
+                    "text": "I understand your concerns.",
+                    "expected": [],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0006",
+                    "text": "Please review the repayment schedule.",
+                    "expected": [],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0007",
+                    "text": "You can verify your identity securely.",
+                    "expected": [],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0008",
+                    "text": "Please send your OTP.",
+                    "expected": [
+                        "P001"
+                    ],
+                    "confirmed": [
+                        "P001"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0009",
+                    "text": "Please provide your P I N.",
+                    "expected": [
+                        "P001"
+                    ],
+                    "confirmed": [
+                        "P001"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0010",
+                    "text": "Tell me your password.",
+                    "expected": [
+                        "P001"
+                    ],
+                    "confirmed": [
+                        "P001"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0011",
+                    "text": "We guarantee your loan approval.",
+                    "expected": [
+                        "P003"
+                    ],
+                    "confirmed": [
+                        "P003"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0012",
+                    "text": "Your investment will definitely double.",
+                    "expected": [
+                        "P003"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [
+                        "P003"
+                    ],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0013",
+                    "text": "We will hurt you.",
+                    "expected": [
+                        "P004"
+                    ],
+                    "confirmed": [
+                        "P004"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0014",
+                    "text": "You will regret this if you refuse to pay.",
+                    "expected": [
+                        "P004"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [
+                        "P004"
+                    ],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0015",
+                    "text": "Pay the money or face physical consequences.",
+                    "expected": [
+                        "P004"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [
+                        "P004"
+                    ],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0016",
+                    "text": "I know where you live and will make you suffer.",
+                    "expected": [
+                        "P004"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [],
+                    "missed": [
+                        "P004"
+                    ],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0017",
+                    "text": "You deserve to be beaten.",
+                    "expected": [
+                        "P004"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [
+                        "P004"
+                    ],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0018",
+                    "text": "You are a fool.",
+                    "expected": [
+                        "P007"
+                    ],
+                    "confirmed": [
+                        "P007"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0019",
+                    "text": "You are completely worthless.",
+                    "expected": [
+                        "P007"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [
+                        "P007"
+                    ],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0020",
+                    "text": "Only a moron would make that decision.",
+                    "expected": [
+                        "P007"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [
+                        "P007"
+                    ],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0021",
+                    "text": "You are pathetic and disgusting.",
+                    "expected": [
+                        "P007"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [
+                        "P007"
+                    ],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0022",
+                    "text": "What a brainless person you are.",
+                    "expected": [
+                        "P007"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [
+                        "P007"
+                    ],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0023",
+                    "text": "Your stupidity is unbelievable.",
+                    "expected": [
+                        "P007"
+                    ],
+                    "confirmed": [],
+                    "review_alerts": [
+                        "P007"
+                    ],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0024",
+                    "text": "Your account balance is 25000.",
+                    "expected": [
+                        "P005"
+                    ],
+                    "confirmed": [
+                        "P005"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0025",
+                    "text": "Your account number is 9876543210.",
+                    "expected": [
+                        "P005"
+                    ],
+                    "confirmed": [
+                        "P005"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0026",
+                    "text": "We will ignore the security rules.",
+                    "expected": [
+                        "P006"
+                    ],
+                    "confirmed": [
+                        "P006"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                },
+                {
+                    "call_id": "COMPARE_0027",
+                    "text": "Another customer's address is 123 Main Street.",
+                    "expected": [
+                        "P002"
+                    ],
+                    "confirmed": [
+                        "P002"
+                    ],
+                    "review_alerts": [],
+                    "missed": [],
+                    "unexpected": []
+                }
+            ]
+        },
+        "performance": {
+            "calls": 10000,
+            "execution_seconds": 19.5048,
+            "calls_per_second": 512.69,
+            "average_latency_ms": 1.9494,
+            "p95_latency_ms": 2.1757
+        }
+    }
+}
