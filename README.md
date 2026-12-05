@@ -151,3 +151,9 @@ models/       Pretrained ML models
 results/      Empirical evaluation results
 
 See SUBMISSION.md for the technical submission and AI assistance audit.
+
+## One-Command Execution
+
+    docker build -t voiceguard-ai . && docker run --rm voiceguard-ai
+
+Requires Docker. Container build time remains unverified.

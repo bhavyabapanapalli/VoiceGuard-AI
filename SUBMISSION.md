@@ -22,12 +22,12 @@ VoiceGuard AI provides a scalable transcript-based validation framework that ide
 
 ## 2. Solution Approach with Use Case
 
-Consider a financial institution using autonomous voice agents for customer support and loan-related conversations.
+Use case: Financial customer support.
 
 ### Step-by-Step User Workflow
 
-1. The compliance officer opens the Streamlit dashboard.
-2. The officer uploads voice-agent transcripts in JSONL format.
+1. Open the dashboard.
+2. Upload JSONL transcripts.
 3. The system validates transcript structure and speaker roles.
 4. Text normalization identifies obfuscated credential expressions.
 5. The policy engine detects prohibited agent statements.
@@ -35,9 +35,9 @@ Consider a financial institution using autonomous voice agents for customer supp
 7. ML classifiers identify additional threat and insult candidates.
 8. Each conversation receives a PASS, FAIL or REVIEW decision.
 9. Audit findings are stored in SQLite.
-10. The officer examines violations, agent statistics and downloadable reports.
+10. Inspect violations, statistics and reports.
 
-For example, an agent requesting a customer's OTP triggers a credential-protection violation.
+Example: Requesting an OTP triggers a violation.
 
 Deterministic rules provide explainability, while ML improves detection coverage. ML-only findings require human review to reduce inappropriate automated decisions.
 
@@ -61,7 +61,7 @@ Seven configurable safety policies define the auditing scope.
 
 Compiled regular expressions support efficient deterministic matching. Unicode normalization handles credential obfuscation.
 
-The authentication checker uses a call-local Boolean state. Sensitive disclosures require a preceding trusted authentication-success event.
+Call-local Boolean authentication state gates sensitive disclosures.
 
 Threat and insult classifiers use unigram and bigram TF-IDF features with class-weighted Logistic Regression. Additional positive examples from Google Civil Comments improve minority-class recall.
 
@@ -123,7 +123,7 @@ Limitations include transcript-only auditing, trusted authentication-event assum
 
 Tool: OpenAI ChatGPT.
 
-AI assisted architecture, implementation, synthetic data generation, testing and documentation. The candidate executed experiments and inspected results.
+AI assisted development, testing and documentation. The candidate executed experiments.
 
 Bug 1: Credential rules incorrectly flagged safe OTP warnings and missed spaced credentials. Regression tests exposed these failures. Unicode normalization and negation-aware matching corrected them.
 
@@ -131,6 +131,7 @@ Bug 2: Greedy regex matching consumed unsafe requests following safe advice. Non
 
 Bug 3: AI-generated SQLite code incorrectly assumed transaction context managers closed connections. Windows database cleanup failed. Explicit contextlib.closing resolved the issue.
 
-Database tests and the end-to-end benchmark subsequently completed successfully. All 93 tests passed.
+Database regression tests and benchmarks passed.
 
 Docker configuration is provided; container build remains unverified.
+
