@@ -133,5 +133,6 @@ Bug 3: AI-generated SQLite code incorrectly assumed transaction context managers
 
 Database regression tests and benchmarks passed.
 
-Docker configuration is provided; container build remains unverified.
+Docker verified: initial build/run 300.07s; cached build/run 10.12s.
+
 

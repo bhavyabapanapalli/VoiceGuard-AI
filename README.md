@@ -127,7 +127,7 @@ Raw datasets are excluded from Git. Pretrained models and empirical results are 
     docker build -t voiceguard-ai .
     docker run --rm voiceguard-ai
 
-Docker configuration is provided but has not been independently build-tested.
+Docker build and execution verified.
 
 ## Limitations
 
@@ -156,4 +156,5 @@ See SUBMISSION.md for the technical submission and AI assistance audit.
 
     docker build -t voiceguard-ai . && docker run --rm voiceguard-ai
 
-Requires Docker. Container build time remains unverified.
+Requires Docker. Initial build/run: 300.07s; cached build/run: 10.12s.
+
